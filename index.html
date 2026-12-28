@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090609">
+<title>For Rams ❤️</title>
+<style>
+:root{--bg:#090609;--panel:#160b12;--red:#e52b50;--pink:#ff9aaf;--muted:#d6b9c1;--gold:#f4c7a1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#35101e 0%,#10080e 42%,#050407 100%);color:#fff5f7;font-family:Georgia,'Times New Roman',serif;min-height:100vh;overflow-x:hidden}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+body:before{content:"";position:fixed;inset:-30%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 20% 35%,#a3133420,transparent 35%),radial-gradient(ellipse at 80% 70%,#6d16301c,transparent 38%);animation:aurora 14s ease-in-out infinite alternate}
+@keyframes aurora{from{transform:translate3d(-2%,1%,0) rotate(-4deg);filter:hue-rotate(0deg)}to{transform:translate3d(2%,-1%,0) rotate(4deg);filter:hue-rotate(22deg)}}
+.petal{position:fixed;top:-35px;z-index:2;pointer-events:none;color:#ff5578;text-shadow:0 0 12px #ff315c88;animation:petalFall linear forwards}
+@keyframes petalFall{to{transform:translate3d(var(--drift),110vh,0) rotate(680deg);opacity:.08}}
+.screen.active{animation:screenIn .85s cubic-bezier(.2,.75,.2,1) both}
+@keyframes screenIn{from{opacity:0;transform:translateY(25px) scale(.985);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+.card{position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:-1px;background:linear-gradient(115deg,transparent 20%,#ff9aaf0b 48%,transparent 72%);transform:translateX(-100%);animation:cardShine 7s ease-in-out infinite;pointer-events:none}
+@keyframes cardShine{0%,35%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}
+.envelope{animation:envelopeFloat 3s ease-in-out infinite}
+@keyframes envelopeFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+.letter-note{border:1px solid #793047;background:linear-gradient(145deg,#24101b,#100910);border-radius:17px;padding:16px;text-align:left;margin:10px 0}
+.letter-note summary{cursor:pointer;color:#ffdce5;font: bold 14px Arial,sans-serif;list-style:none}
+.letter-note summary:before{content:"💌  ";}.letter-note p{margin:12px 0 0}
+.type-cursor:after{content:"|";color:#ff8ca7;animation:blink .8s steps(2) infinite}@keyframes blink{50%{opacity:0}}.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.55;animation:twinkle 3s infinite ease-in-out alternate}@keyframes twinkle{to{opacity:.12;transform:scale(.5)}}
+main{position:relative;z-index:1;max-width:760px;margin:auto;padding:22px 16px 55px}.screen{display:none;min-height:calc(100svh - 45px);align-items:center;justify-content:center;flex-direction:column;text-align:center;animation:appear .7s ease both}.screen.active{display:flex}@keyframes appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.eyebrow{color:var(--pink);letter-spacing:4px;text-transform:uppercase;font:11px Arial,sans-serif}.hero-title{font-size:clamp(42px,11vw,76px);line-height:1.02;margin:18px 0 12px;text-shadow:0 0 24px #e52b5066}.script{font-style:italic;color:var(--pink)}p{color:var(--muted);line-height:1.75;font:15px/1.8 Arial,sans-serif;max-width:540px;margin:10px auto}.heart{font-size:48px;filter:drop-shadow(0 0 18px #ff315c);animation:pulse 1.5s infinite}@keyframes pulse{50%{transform:scale(1.13)}}
+button,.upload-label{border:1px solid #b82b49;background:linear-gradient(135deg,#a91638,#5b1026);color:white;padding:14px 23px;border-radius:999px;font: bold 13px Arial,sans-serif;letter-spacing:.5px;cursor:pointer;box-shadow:0 8px 28px #9d153544;transition:.2s}button:hover,.upload-label:hover{transform:translateY(-2px);filter:brightness(1.15)}.secondary{background:#160b12;border-color:#693044;color:#ffd9e2}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.card{width:min(100%,570px);padding:28px 22px;background:linear-gradient(145deg,#1b0c15ed,#0d080deF);border:1px solid #7f294455;border-radius:24px;box-shadow:0 18px 60px #0008}
+.envelope{font-size:82px;cursor:pointer;filter:drop-shadow(0 0 20px #e52b5077);transition:.25s}.envelope:hover{transform:scale(1.08) rotate(-3deg)}
+.photo-slider{width:min(100%,380px);margin:18px auto;position:relative}
+.photo-slide{display:none;aspect-ratio:4/5;border:1px solid #9c4960;border-radius:18px;background:linear-gradient(145deg,#28101d,#100911);overflow:hidden;position:relative;box-shadow:0 16px 40px #0009;animation:screenIn .45s ease both}
+.photo-slide.active{display:flex;align-items:center;justify-content:center}
+.photo-slide img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.photo-slide input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.photo-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}
+.photo-nav button{padding:10px 18px;font-size:12px}
+.photo-counter{color:#ffdce5;font:12px Arial,sans-serif;min-width:48px}.photo{aspect-ratio:4/5;border:1px dashed #9c4960;border-radius:15px;background:linear-gradient(145deg,#28101d,#100911);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#d9aab7;font:12px Arial,sans-serif;position:relative}.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.photo span{padding:10px}.photo input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.reasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}.reason{min-height:95px;border:1px solid #6f293f;background:#1b0d16;border-radius:16px;padding:16px 10px;color:#ffdce5;font:14px/1.5 Arial,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer}.reason:hover{background:#35101f}.reason small{display:block;color:var(--pink);margin-top:5px}
+.big-quote{font-size:clamp(22px,5vw,34px);line-height:1.45;color:#ffe6ec;font-style:italic}.quote-list{display:grid;gap:11px;width:min(100%,590px);margin:18px auto}.quote-card{background:#1b0d16;border:1px solid #713047;border-radius:16px;padding:17px 16px;text-align:left;color:#ffe3ea;font:14px/1.7 Arial,sans-serif}.quote-card button{float:right;padding:7px 11px;font-size:11px;margin:8px 0 0 10px}.cake{font-size:90px;animation:bob 2s infinite ease-in-out}@keyframes bob{50%{transform:translateY(-9px)}}
+footer{position:relative;z-index:1;text-align:center;color:#8f6875;font:11px Arial,sans-serif;padding:0 15px 25px}.progress{height:3px;background:#311421;border-radius:9px;overflow:hidden;margin:0 auto 16px;max-width:260px}.progress span{display:block;height:100%;width:0;background:var(--red);transition:width .35s}.tiny{font-size:11px;color:#a98591}.music{position:fixed;right:13px;top:13px;z-index:5;background:#160b12;border:1px solid #713047;padding:9px 12px;font-size:11px}
+.confetti{position:fixed;top:-20px;z-index:10;font-size:20px;pointer-events:none;animation:fall 3.2s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:0}}
+@media(max-width:420px){main{padding:18px 13px 35px}.card{padding:24px 16px}.photo-slider{width:min(100%,320px)}.reason{font-size:12px;min-height:88px}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<button class="music" id="musicBtn" onclick="toggleMusic()">♫ Music: off</button>
+<audio id="bgMusic" src="assets/music/background.mp3" loop preload="auto"></audio>
+<main>
+<div class="progress"><span id="bar"></span></div>
+<section class="screen active" data-step="0">
+<div class="eyebrow">A little surprise, made with love</div>
+<div class="heart">♥</div>
+<h1 class="hero-title">Happy Birthday<br><span class="script">Rams</span></h1>
+<p>Intha naal unakku mattum special illa…<br>because the world became a little more beautiful when you were born. ✨</p>
+<div class="actions"><button onclick="go(1)">Open your surprise ♥</button></div>
+<p class="tiny">Psst… headphones recommended</p>
+</section>
+
+<section class="screen" data-step="1">
+<div class="eyebrow">For your eyes only</div>
+<div class="card">
+<div class="envelope" onclick="revealLetter()" id="envelope">💌</div>
+<h2>One little letter for you</h2>
+<p id="letterHint">Tap the envelope… there's something I wanted to tell you.</p>
+<div id="letter" hidden>
+<p class="big-quote">“Rams, un smile paatha podhum… ordinary day kooda beautiful-a maaridum.”</p>
+<p>Happy Birthday, beautiful! ❤️</p>
+<p>I don't know how to express everything in words, but today I just want to remind you how special you are.</p>
+<p>Unna pathi yosikkumbodhu, automatically oru smile vandhudum. Un smile, un character, un cute little things… ellame romba special.</p>
+<p>Life always won't be perfect. Sometimes there will be happy moments, sometimes difficult days. But whatever happens, I wish you always find reasons to smile.</p>
+<p>I hope this new year of your life brings you endless happiness, good health, success, beautiful memories and all the little things your heart wishes for.</p>
+<p>You deserve to be loved, appreciated and celebrated, not just today but every single day.</p>
+<p><strong>One little wish from my heart:</strong><br>Un dreams ellame nijam aaganum. Un face-la irukkura smile eppovume apdiye irukkanum. Life full-ah happiness-um peace-um un kooda travel pannanum.</p>
+<p>Thank you for being you. Never stop smiling, Rams. ❤️</p>
+<p><strong>Once again, Happy Birthday, My Special Person! 🌹</strong></p>
+<p style="color:#ff9aaf;font-style:italic">With lots of love ❤️</p>
+</div>
+</div>
+<div class="actions"><button class="secondary" onclick="go(0)">Back</button><button onclick="go(2)">Next surprise →</button></div>
+</section>
+
+<section class="screen" data-step="2">
+<div class="eyebrow">Little moments, lovely memories</div>
+<h2 class="hero-title" style="font-size:clamp(34px,8vw,52px)">Our <span class="script">memories</span></h2>
+<p>Tap Next to view each memory one by one. ❤️</p>
+<div class="photo-slider">
+<label class="photo-slide active"><img src="assets/photos/photo1.jpg" alt="Memory 1"><input type="file" accept="image/*" onchange="loadPhoto(this)"></label>
+<label class="photo-slide"><img src="assets/photos/photo2.jpg" alt="Memory 2"><input type="file" accept="image/*" onchange="loadPhoto(this)"></label>
+<label class="photo-slide"><img src="assets/photos/photo3.jpg" alt="Memory 3"><input type="file" accept="image/*" onchange="loadPhoto(this)"></label>
+<label class="photo-slide"><img src="assets/photos/photo4.jpg" alt="Memory 4"><input type="file" accept="image/*" onchange="loadPhoto(this)"></label>
+<div class="photo-nav">
+  <button type="button" class="secondary" onclick="movePhoto(-1)">← Prev</button>
+  <span class="photo-counter" id="photoCounter">1 / 4</span>
+  <button type="button" onclick="movePhoto(1)">Next →</button>
+</div>
+</div>
+<p class="tiny">Every picture holds a special memory.</p>
+<div class="actions"><button class="secondary" onclick="go(1)">Back</button><button onclick="go(3)">Next surprise →</button></div>
+</section>
+
+<section class="screen" data-step="3">
+<div class="eyebrow">A few words from the heart</div>
+<h2 class="hero-title" style="font-size:clamp(34px,8vw,52px)">Little <span class="script">love notes</span></h2>
+<p>Some feelings are too special to keep unspoken. ❤️</p>
+<div class="quote-list">
+  <div class="quote-card">“You are not just a beautiful part of my life; you are the reason ordinary moments feel magical.” ❤️ <button class="secondary" onclick="copyQuote(this)">Copy</button></div>
+  <div class="quote-card">“Un sirippu podhum… ennaala andha naala marakka mudiyadhu.” 🌹 <button class="secondary" onclick="copyQuote(this)">Copy</button></div>
+  <div class="quote-card">“In a world full of temporary things, you are my favourite feeling.” ❤️ <button class="secondary" onclick="copyQuote(this)">Copy</button></div>
+  <div class="quote-card">“Every love story is beautiful, but yours is my favourite.” ✨ <button class="secondary" onclick="copyQuote(this)">Copy</button></div>
+  <div class="quote-card">“Distance doesn't matter when someone holds a special place in your heart.” 🌙 <button class="secondary" onclick="copyQuote(this)">Copy</button></div>
+  <div class="quote-card">“I don't need a perfect world; I just need more beautiful moments with you.” 💗 <button class="secondary" onclick="copyQuote(this)">Copy</button></div>
+</div>
+<div class="actions"><button class="secondary" onclick="go(2)">Back</button><button onclick="go(4)">Next →</button></div>
+</section>
+
+<section class="screen" data-step="5">
+<div class="eyebrow">Open these whenever you need a smile</div>
+<h2 class="hero-title" style="font-size:clamp(34px,8vw,52px)">Little <span class="script">letters</span> for you</h2>
+<p>Three tiny notes, each carrying a little piece of affection. Tap to open them. ❤️</p>
+<div class="card">
+  <details class="letter-note">
+    <summary>When you miss me 🌙</summary>
+    <p>Even if we're not beside each other, I hope you remember that you're always in my thoughts. Oru chinna smile podhum… distance kooda konjam less-a feel aagum. Until the next time we meet, keep this little note close. ❤️</p>
+  </details>
+  <details class="letter-note">
+    <summary>When you have a difficult day 🌹</summary>
+    <p>Hey Rams, take a deep breath. You don't have to have everything figured out today. You're stronger than you think, and you deserve patience, kindness and a little rest too. Nalla days kandippa varum. I'm always wishing the best for you. 💗</p>
+  </details>
+  <details class="letter-note">
+    <summary>Just because you're special ✨</summary>
+    <p>No special occasion needed to say this: your presence makes moments warmer, your smile makes days brighter, and the little things that make you you are worth celebrating. Unna maadhiri oruthanga romba rare. Never forget that. ❤️</p>
+  </details>
+</div>
+<div class="actions"><button class="secondary" onclick="go(3)">Back</button><button onclick="go(5)">Next →</button></div>
+</section>
+
+<section class="screen" data-step="5">
+<div class="eyebrow">A few little reminders</div>
+<h2 class="hero-title" style="font-size:clamp(32px,8vw,50px)">Reasons you're <span class="script">special</span></h2>
+<p>Tap each heart to reveal a little reminder.</p>
+<div class="reasons">
+<div class="reason" onclick="reason(this,'Your smile makes everything brighter. ❤️')">♥<small>Tap to reveal</small></div>
+<div class="reason" onclick="reason(this,'Your kindness is a beautiful thing. 🌹')">♥<small>Tap to reveal</small></div>
+<div class="reason" onclick="reason(this,'You make even simple moments memorable. ✨')">♥<small>Tap to reveal</small></div>
+<div class="reason" onclick="reason(this,'You deserve every good thing life has to offer. 💗')">♥<small>Tap to reveal</small></div>
+</div>
+<div class="actions"><button class="secondary" onclick="go(4)">Back</button><button onclick="go(6)">One last thing →</button></div>
+</section>
+
+<section class="screen" data-step="4">
+<div class="eyebrow">Make a wish, birthday girl</div>
+<div class="cake">🎂</div>
+<h2 class="hero-title" style="font-size:clamp(36px,9vw,58px)">Make a <span class="script">wish</span>, Rams!</h2>
+<p>Close your eyes, make a wish, and tap the button to blow out your candles. 🕯️</p>
+<div class="actions"><button onclick="blow()">Blow the candles ✨</button></div>
+<p id="wishMsg" class="big-quote" hidden>May all your wishes find their way to you. இனிய பிறந்தநாள் வாழ்த்துக்கள், Rams! ❤️</p>
+<div class="actions"><button class="secondary" onclick="go(5)">Back</button><button onclick="go(7)">Final message ♥</button></div>
+</section>
+
+<section class="screen" data-step="6">
+<div class="eyebrow">From the heart</div>
+<div class="heart">♥</div>
+<h1 class="hero-title" style="font-size:clamp(38px,10vw,66px)">Happy Birthday,<br><span class="script">Rams</span></h1>
+<div class="card">
+<p class="big-quote">“Un life-la happiness, success, love ellame neraya kidaikkanum.”</p>
+<p>Keep smiling, keep shining, and never stop being the wonderful person you are. No matter what this new year brings, I hope it brings you countless reasons to smile.</p>
+<p class="big-quote">“Some people make life beautiful just by being in it. You're one of them.” ❤️</p>
+<p>Un happiness dhaan romba mukkiyam. Always keep smiling, Rams! 🥰</p>
+<p>If I could make one birthday wish for you, it would be that you always see yourself as beautifully as I see you.</p>
+<h2 style="color:var(--pink);font-style:italic">With lots of love ❤️</h2>
+</div>
+<p class="tiny">Made especially for Rams ✨</p>
+<div class="actions"><button onclick="celebrate()">Celebrate again 🎉</button><button class="secondary" onclick="go(0)">Replay the surprise</button></div>
+</section>
+</main>
+<footer>Made with ♥ · A birthday surprise for Rams</footer>
+<script>
+let current=0,audioCtx=null,musicOn=false,musicTimer=null;
+const screens=[...document.querySelectorAll('.screen')];
+function go(n){current=n;petalBurst(5);screens.forEach((s,i)=>s.classList.toggle('active',i===n));document.getElementById('bar').style.width=((n+1)/screens.length*100)+'%';window.scrollTo({top:0,behavior:'smooth'});}
+function revealLetter(){document.getElementById('envelope').textContent='💗';const letter=document.getElementById('letter');letter.hidden=false;letter.classList.add('type-cursor');document.getElementById('letterHint').textContent='A small message, from the heart…';setTimeout(()=>letter.classList.remove('type-cursor'),1800);petalBurst(12);}
+function petalBurst(count=8){const glyphs=['🌹','♥','✿','💗'];for(let i=0;i<count;i++){const p=document.createElement('span');p.className='petal';p.textContent=glyphs[Math.floor(Math.random()*glyphs.length)];p.style.left=(Math.random()*100)+'vw';p.style.setProperty('--drift',((Math.random()-.5)*180)+'px');p.style.animationDuration=(5+Math.random()*5)+'s';p.style.fontSize=(13+Math.random()*15)+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),10500);}}
+function loadPhoto(input){const file=input.files&&input.files[0];if(!file)return;const url=URL.createObjectURL(file);const box=input.parentElement;let img=box.querySelector('img');if(!img){img=document.createElement('img');box.appendChild(img);}img.src=url;box.querySelector('span').textContent='Photo added ✓';}
+function copyQuote(button){const card=button.parentElement;const text=card.innerText.replace('Copy','').trim();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>{button.textContent='Copied ✓';setTimeout(()=>button.textContent='Copy',1300);}).catch(()=>{button.textContent='Select text';});}else{button.textContent='Select text';}} 
+function reason(el,msg){el.innerHTML=msg;el.style.cursor='default';el.onclick=null;}
+function blow(){document.querySelector('.cake').textContent='🎂';document.getElementById('wishMsg').hidden=false;confetti();}
+function celebrate(){confetti();go(0);}
+function confetti(){const symbols=['❤️','💗','✨','🌹','♥','🎉'];for(let i=0;i<42;i++){const e=document.createElement('div');e.className='confetti';e.textContent=symbols[Math.floor(Math.random()*symbols.length)];e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*.9+'s';e.style.fontSize=(14+Math.random()*17)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),4300);}}
+function toggleMusic(){const bg=document.getElementById('bgMusic'),btn=document.getElementById('musicBtn');if(musicOn){bg.pause();clearInterval(musicTimer);musicOn=false;btn.textContent='♫ Music: off';return;}bg.play().then(()=>{musicOn=true;btn.textContent='♫ Music: on';}).catch(()=>{if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){alert('Music is not supported in this browser.');return;}audioCtx=new AC();}audioCtx.resume();musicOn=true;btn.textContent='♫ Music: on';let notes=[261.63,329.63,392,329.63,293.66,349.23,440,392],i=0;function note(){if(!musicOn)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=notes[i++%notes.length];g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.045,audioCtx.currentTime+.04);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.48);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.5);}note();musicTimer=setInterval(note,520);});}
+setInterval(()=>{if(Math.random()>.35)petalBurst(1);},1800);
+for(let i=0;i<90;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';s.style.animationDuration=(2+Math.random()*3)+'s';document.getElementById('stars').appendChild(s);}
+let photoIndex=0;
+function movePhoto(step){const slides=[...document.querySelectorAll('.photo-slide')];if(!slides.length)return;slides[photoIndex].classList.remove('active');photoIndex=(photoIndex+step+slides.length)%slides.length;slides[photoIndex].classList.add('active');document.getElementById('photoCounter').textContent=(photoIndex+1)+' / '+slides.length;}
+</script>
+</body>
+</html>
